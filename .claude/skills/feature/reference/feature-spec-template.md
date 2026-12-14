@@ -16,6 +16,16 @@ link the reference image(s) here, stored in `blueprint/reference/`. A screenshot
 pins down what prose can't, so build against it, not a guess. Omit this section
 when the feature has no visual target.
 
+## Requirements
+
+Every line from the requirements source and every recorded decision that
+applies to this feature, copied word for word. Literal values such as text,
+labels, routes, status codes, limits, and formats stay exactly as written, and
+each line is covered by a *Done when* that uses the same values. Omit this
+section when no source line or recorded decision applies.
+
+- <line copied from the requirements source>
+
 ## In scope
 
 - The specific things this feature includes.

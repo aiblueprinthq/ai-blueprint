@@ -169,6 +169,12 @@ Gather these, then summarize. Do not dump file contents.
    - Follow the proportional-engineering contract in `AGENTS.md`: treat a blank
      or template-only optional Usage model and constraints section as healthy
      unknown context, not an incomplete requirement.
+   - Read the `**Requirements source:**` line of `blueprint/project-plan.md`.
+     No such line, an empty value, or `none` is healthy and means the project
+     has no requirements source. Report a named file that is missing or
+     unreadable, with its path, because `/feature` and `/fix` stop on it. A
+     missing `blueprint/context/decisions.md` is healthy: the workflow
+     creates it when the user first answers a product question.
    - Check whether `blueprint/build-plan.md` is a numbered checkbox list. Raw
      bullets are allowed as a first draft, but they should be normalized by
      `/overview` before the build loop starts.
@@ -283,6 +289,8 @@ Choose the repair order in this priority:
   repair.
 - Commands or ignore rules need review -> update the files or run `/onboard` if
   this is an early project.
+- Named requirements source is missing or unreadable -> restore that file, or
+  correct the `Requirements source` line in `blueprint/project-plan.md`.
 - Plans are placeholders -> fill `blueprint/project-plan.md` and
   `blueprint/build-plan.md`.
 - Overview missing or stale -> run `/overview`.

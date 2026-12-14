@@ -43,6 +43,27 @@ worktree per work item, with a separate branch in each checkout.
 
 ## Step 1 - write the fix spec
 
+Read the requirements source before writing the spec. It is the user's own PRD
+or spec, and a fix must not undo wording, limits, or formats the user already
+set.
+
+- `blueprint/project-plan.md` names the source on its
+  `**Requirements source:** <path>` line, relative to the project root. Search
+  the plan for that line only.
+- No such line, an empty value, or `none` means there is no requirements
+  source. Continue without one.
+- A named file that is missing or unreadable stops this skill. Report the path
+  and write no spec.
+- Under 20,000 bytes, read the named source whole. At or above that, read its
+  heading list first, then every section that covers the behavior this fix
+  touches and every section that names no single feature. When unsure whether
+  a section applies, read it.
+- Also read `blueprint/context/decisions.md` whole when it exists, whether or
+  not a source is named. It holds the user's recorded answers. The bracketed
+  build-plan items that start a line are a hint, not a filter.
+- The requirements source outranks the overview, and a recorded decision
+  outranks older source text.
+
 Pull context from `blueprint/context/project-overview.md` and `blueprint/context/coding-standards.md`,
 then write a short spec to `blueprint/context/current-feature.md` (this file holds whatever
 is being built now, feature or fix). Its first heading must be exactly
@@ -59,6 +80,11 @@ lighter than a feature spec:
   stamp makes the repair traceable: `/implement` marks that finding `fixed`
   when the repairing step lands, and `/audit` re-reviews it before it closes.
 - **The problem** - what's wrong or what needs to change, and where.
+- **Requirements** - every requirements-source line and recorded decision the
+  fix must keep or restore, copied word for word, with literal values such as
+  text, labels, routes, status codes, limits, and formats unchanged. Omit it
+  when nothing applies. Each copied line is covered by a "done when" that uses
+  the same literal values.
 - **The fix** - the root-cause repair, and anything it must not break. Do not add
   an abstraction, dependency, service, configuration surface, compatibility
   layer, or security mechanism unless the defect is in that layer or an
@@ -70,6 +96,27 @@ lighter than a feature spec:
 - **Verify** - how to confirm it's fixed (what to click or test).
 
 Then stop. Tell the user to review the fix spec, then run `/implement` to build it.
+
+## Record the user's answers
+
+When the user answers a product question or states a product decision in
+chat, write each answer to `blueprint/context/decisions.md` before doing
+anything else with it. An answer kept only in this spec or this
+conversation never reaches a later feature.
+
+- One line per answer, in the user's wording, starting with every build-plan
+  item the answer touches in brackets, such as
+  `- [3, 5] A tag is 1 to 30 characters.` Check the build plan when tagging.
+  Use `[all]` when the answer applies project-wide or when unsure.
+- Record every answer, including ones outside this fix. Replace an earlier
+  decision that the new answer supersedes instead of adding a second line.
+- Create the file with a `# Decisions` heading when it is missing. Never edit
+  the requirements source; it is the user's document.
+- Do not stop for approval. List what was recorded in the reply. When an
+  answer changes behavior a completed feature already shipped beyond this fix,
+  say so in the same reply and name a separate `/fix` for it.
+
+Then copy the answers that apply to this fix into the spec's Requirements.
 
 ## Rules
 

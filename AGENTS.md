@@ -52,6 +52,7 @@ and installed dependencies before adding machinery.
 - `blueprint/context/coding-standards.md` - read before changing code
 - `blueprint/context/ai-interaction.md` - read when running the Blueprint workflow
 - `blueprint/context/current-feature.md` - the one feature or fix being built in this checkout
+- `blueprint/context/decisions.md` - the user's recorded answers to product questions
 
 Reuse relevant context already loaded in the session. Claude Code imports only
 this file; its Blueprint skills load the other files on demand.
@@ -71,6 +72,10 @@ Skills: `adopt`, `audit`, `blueprint-doctor`, `blueprint-status`, `brief`,
 `implement`, `onboard`, `overview`, `prototype`, and `tests`, plus the
 explicit-only `autopilot` and `continuous`.
 
+- Feature and fix specs copy exact wording from the requirements source the
+  project plan names. When the user answers a product question during
+  `/feature`, `/implement`, or `/fix`, record it in
+  `blueprint/context/decisions.md` so later features read it.
 - Keep one active work item per checkout. Parallel work needs its own clone or
   Git worktree and branch; never replace another worker's active spec.
 - `blueprint/config.json` can make review or verification stricter and tune

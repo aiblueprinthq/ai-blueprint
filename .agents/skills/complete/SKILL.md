@@ -121,6 +121,9 @@ current passing receipt:
    present. Otherwise show the exact product/test checkpoint candidate and
    verified spec. Include the spec when tracked; an intentionally ignored spec
    uses Audit's local `Spec snapshot` contract without changing visibility.
+   Include a changed or newly created `blueprint/context/decisions.md` unless Git
+   ignores it, because independent review requires the working tree to match
+   the checkpoint.
    Obtain explicit commit approval when the exact checkpoint does not already
    exist, then create or use it under the normal Git rules. Configuration,
    including `review.independentExecution: "automatic"`, never grants permission
@@ -150,7 +153,9 @@ Before logging or committing, run a short safety pass and report blockers only:
 - the branch name uses the configured feature or fix prefix
 - changed files are tied to the active spec, with no unrelated dirty work mixed
   in (dirty `blueprint/context/findings.md` and
-  `blueprint/context/review.md` are expected review evidence)
+  `blueprint/context/review.md` are expected review evidence; a changed
+  `blueprint/context/decisions.md` is expected workflow state, the user's recorded
+  answers, and belongs in the work commit)
 - the exact `Verify` command from `AGENTS.md` passed in this session, when one is
   declared; otherwise the build passed, and tests passed when the project has a
   declared test command and the change touched logic
@@ -320,7 +325,7 @@ documentation changes. The archive is the build history.
 
 Show the complete product and logging diff with the proposed commit message,
 then obtain explicit commit approval. Only then stage the reviewed branch work
-(any uncommitted step work plus the Step 1 logging changes) and make one conventional work commit (for example `feat: <feature>`
+(any uncommitted step work, a changed `blueprint/context/decisions.md` unless Git ignores it, plus the Step 1 logging changes) and make one conventional work commit (for example `feat: <feature>`
 or `fix: <name>`). `Verify`, or the fallback build
 and tests, must pass first.
 

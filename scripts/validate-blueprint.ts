@@ -433,7 +433,15 @@ async function validateVerificationContract(): Promise<void> {
         "without treating completed features as overview drift",
         "Omit it when the usage-model section",
         "absent, unanswered, or contains only worksheet prompts",
-        "Never create additional generated context files"
+        "Never create additional generated context files",
+        "Point to the requirements source, never restate it",
+        "`**Requirements source:** <path>`",
+        "Do not copy or summarize the source's copy, labels, routes, limits, error messages, or formats",
+        "feature and fix specs read the requirements source directly",
+        "The fingerprint covers the two plans only",
+        "Requirements-source features missing from the build plan",
+        "never add a feature silently",
+        "Write only the lines the user approves"
       ]
     ],
     [
@@ -591,7 +599,12 @@ async function validateVerificationContract(): Promise<void> {
         "Treat an existing request without `Requested execution` as legacy manual-only",
         "After final Verify and required Check pass, apply the selected try-guide policy",
         "follow only `../check/reference/try-it-now.md`",
-        "Include the generated `## Try it now` section verbatim"
+        "Include the generated `## Try it now` section verbatim",
+        "every line under the spec's `Requirements` section against the finished diff",
+        "must appear in the built result exactly as written",
+        "Write each answer to `blueprint/context/decisions.md`",
+        "Copy each answer that applies to this work word for word into the active spec's `Requirements` section",
+        "Include a changed or newly created `blueprint/context/decisions.md` unless Git ignores it"
       ]
     ],
     [
@@ -615,7 +628,24 @@ async function validateVerificationContract(): Promise<void> {
         "Record `**Branch:**` with the",
         "Do not bury repair inside this feature",
         "checkpoint commit as a per-step choice the user picks in `/implement`, never an automatic step",
-        "Never implement from this skill"
+        "Never implement from this skill",
+        "### Requirements source",
+        "`**Requirements source:** <path>` line",
+        "Search the plan for that line only; do not read the plan",
+        "stops this skill. Report the path and write no spec",
+        "A file under 20,000 bytes: read it whole",
+        "every section that names no single feature",
+        "When unsure whether a section applies, read it",
+        "a hint, not a filter",
+        "the requirements source outranks the overview",
+        "Do not paraphrase, summarize, merge, or correct a line",
+        "covered by a `Done when` that uses the same literal values",
+        "is missing from the spec, paraphrased, or contradicted",
+        "## Record the user's answers",
+        "Use `[all]` when the answer applies project-wide or when unsure",
+        "Do not stop for approval. List what was recorded in the reply",
+        "No such line, an empty value, or `none` means there is no requirements source",
+        "Also read `blueprint/context/decisions.md` whole when it exists"
       ]
     ],
     [
@@ -628,12 +658,33 @@ async function validateVerificationContract(): Promise<void> {
       ]
     ],
     [
+      ".agents/skills/feature/reference/feature-spec-template.md",
+      ["## Requirements", "copied word for word"]
+    ],
+    [
+      ".agents/skills/feature/reference/spec-check.md",
+      ["is missing from the spec, reworded, or contradicted"]
+    ],
+    [
+      ".agents/skills/check/reference/verify.md",
+      [
+        "every line under the spec's `Requirements` section",
+        "Check a literal value as written",
+        "A near match to a literal value is a fail"
+      ]
+    ],
+    [
       ".agents/skills/fix/SKILL.md",
       [
         "Adding a missing authorization, ownership, validation, escaping, or redaction check",
         "first heading must be exactly",
         "`# Fix: <title>`",
-        "`**Type:** Fix` contract"
+        "`**Type:** Fix` contract",
+        "Read the requirements source before writing the spec",
+        "stops this skill. Report the path and write no spec",
+        "a hint, not a filter",
+        "copied word for word",
+        "## Record the user's answers"
       ]
     ],
     [
@@ -725,7 +776,9 @@ async function validateVerificationContract(): Promise<void> {
         "**Demo (`qualityGates.regular.demo`):**",
         "A demo never counts as Check, UI evidence, or the user's approval",
         "A mismatch a demo shows is a",
-        "`/check demo latest`"
+        "`/check demo latest`",
+        "a changed `blueprint/context/decisions.md` is expected workflow state",
+        "Include a changed or newly created `blueprint/context/decisions.md` unless Git ignores it"
       ]
     ],
     [
@@ -788,7 +841,10 @@ async function validateVerificationContract(): Promise<void> {
         "keep `AGENTS.md` public-safe without adding hidden workflow paths or skill lists",
         "Doctor must not edit or replace `AGENTS.md`",
         "Follow the proportional-engineering contract in `AGENTS.md`",
-        "healthy\n     unknown context, not an incomplete requirement"
+        "healthy\n     unknown context, not an incomplete requirement",
+        "Report a named file that is missing or unreadable",
+        "A missing `blueprint/context/decisions.md` is healthy",
+        "- Named requirements source is missing or unreadable ->"
       ]
     ],
     [
@@ -853,7 +909,8 @@ async function validateVerificationContract(): Promise<void> {
         "Unknown scale or extensibility defaults to the smaller reversible design",
         "Derive trust and data-integrity boundaries from actual reachability",
         "Ask only when an unknown materially changes behavior",
-        "Stack-specific template standards apply only when the project uses that stack"
+        "Stack-specific template standards apply only when the project uses that stack",
+        "record it in `blueprint/context/decisions.md`"
       ]
     ],
     [
@@ -870,14 +927,19 @@ async function validateVerificationContract(): Promise<void> {
         "the same approval can finalize the local baseline",
         "Try It Now is a user demonstration",
         "`check demo` modes also never write activity state",
-        "A demo is never verification evidence or the user's"
+        "A demo is never verification evidence or the user's",
+        "Exact product detail lives in the requirements source",
+        "record decisions in `blueprint/context/decisions.md`",
+        "the answer is recorded in `blueprint/context/decisions.md`"
       ]
     ],
     [
       "blueprint/project-plan.md",
       [
         "## 9. Usage model and constraints (optional)",
-        "Unknown does not mean enterprise, hostile, multi-tenant, or single-user"
+        "Unknown does not mean enterprise, hostile, multi-tenant, or single-user",
+        "**Requirements source:** none",
+        "replace `none` above with its path from the project"
       ]
     ],
     [
@@ -889,7 +951,10 @@ async function validateVerificationContract(): Promise<void> {
         "No global agent role",
         "Independent review defaults to `when-sensitive`",
         "Try guide defaults to\n`when-testable`",
-        "defaults to\n`automatic`"
+        "defaults to\n`automatic`",
+        "Put the file's path on the `Requirements source` line",
+        "The build plan decides what gets built",
+        "Blueprint records the answer in `blueprint/context/decisions.md`"
       ]
     ],
     [
@@ -912,7 +977,9 @@ async function validateVerificationContract(): Promise<void> {
         "Claude Code and Codex selected by default",
         "generic child of the current runtime",
         "does not require or discover a global agent role",
-        "new projects default to `when-testable`"
+        "new projects default to `when-testable`",
+        "Put the file's path on the `Requirements source` line",
+        "Blueprint records the answer in `blueprint/context/decisions.md`"
       ]
     ]
   ]);

@@ -30,14 +30,19 @@ its author anything.
 Read <spec path>. Then read only the code, tests, configuration, and plan files
 the spec names or directly depends on. Plans are in blueprint/project-plan.md
 and blueprint/build-plan.md; earlier finished specs are in
-blueprint/history/features/. Do not edit files, run the app, or install
-anything.
+blueprint/history/features/. The requirements source is the file named on the
+project plan's "Requirements source" line, and recorded decisions are in
+blueprint/context/decisions.md; when either exists, the spec's Requirements
+section must copy from it word for word.
+Do not edit files, run the app, or install anything.
 
 Report only problems that would change what gets built:
 - the spec assumes code, names, or behavior that does not match the repository
 - parts of the spec that are already done or no longer needed
 - things the feature needs that the spec leaves out, including how it interacts
   with existing features and where the plans say it will run
+- a requirements-source line or recorded decision that applies to this feature
+  and is missing from the spec, reworded, or contradicted
 - places a builder would have to guess where a wrong guess would matter
 
 For each, give what is wrong, the evidence as file and line, and what the spec

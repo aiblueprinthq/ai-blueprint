@@ -66,6 +66,25 @@ Follow build steps in order. Build only what the spec says. If a step requires a
 unresolved product decision, unsafe action, missing prerequisite, or material
 scope expansion, stop and revise the spec instead of improvising.
 
+When the user answers a product question or states a product decision in chat
+during this work, record it before continuing. An answer kept only in this
+spec or this conversation never reaches a later feature.
+
+- Write each answer to `blueprint/context/decisions.md`, one line per answer
+  in the user's wording, starting with every build-plan item it touches in
+  brackets, such as `- [3, 5] A tag is 1 to 30 characters.` Use
+  `[all]` when the answer applies project-wide or when unsure. Include answers
+  outside the current work, and replace an earlier decision that the new
+  answer supersedes.
+- Create the file with a `# Decisions` heading when it is missing. Never edit
+  the requirements source; it is the user's document.
+- Copy each answer that applies to this work word for word into the active
+  spec's `Requirements` section, adding the section when it is absent, and
+  build to it.
+- Do not stop for approval. List what was recorded in the reply. When an
+  answer changes behavior a completed feature already shipped, say so in the
+  same reply and name `/fix` for it.
+
 Add an abstraction, dependency, service, configuration surface, compatibility
 layer, or security mechanism only when the approved spec or an established
 repository requirement needs it now. Prefer existing code, the standard library,
@@ -113,7 +132,8 @@ finished step checked so a later `/implement` resumes at the next one.
 
 The user's checkpoint pick is the commit approval for that step only. Before
 committing, run Verify, or the fallback build and tests, and stop if it fails.
-Commit the step's code, tests, and updated `current-feature.md` checkbox on the
+Commit the step's code, tests, updated `current-feature.md` checkbox, and a
+changed `blueprint/context/decisions.md` on the
 work branch with a conventional message such as `feat: checkpoint <step>`. Never
 commit without current approval. `/complete` owns the final work-level commit
 and merge.
@@ -122,8 +142,11 @@ Do not create a separate tool round merely to narrate a passing internal step.
 Keep the durable checkbox current and continue. Split a step when its diff is too
 large to review.
 
-Before final verification, compare every In scope item and `Done when` against
-the finished diff. For user-facing work, inspect the reachability and error
+Before final verification, compare every In scope item, every `Done when`, and
+every line under the spec's `Requirements` section against the finished diff. A
+literal value in a Requirements line, such as text, a label, a route, a status
+code, a limit, or a format, must appear in the built result exactly as written,
+not approximately. For user-facing work, inspect the reachability and error
 classification of each required state. Catch only known expected errors at a
 boundary; unexpected failures must reach the unexpected-error path. Fix any
 missing or contradicted contract before marking the spec verified.
@@ -178,7 +201,10 @@ final packet:
    request already exists, proceed directly to the final review packet.
 2. Otherwise show the exact product/test checkpoint candidate and verified spec.
    Include the spec when tracked; an intentionally ignored spec uses Audit's
-   local `Spec snapshot` contract without changing visibility. Obtain explicit
+   local `Spec snapshot` contract without changing visibility. Include a
+   changed or newly created `blueprint/context/decisions.md` unless Git ignores it,
+   because independent review requires the working tree to match the
+   checkpoint. Obtain explicit
    commit approval when the exact checkpoint does not already exist, then create
    or use it. Configuration, including `review.independentExecution: "automatic"`,
    never grants commit permission, even when normal checkpoint commits are disabled.

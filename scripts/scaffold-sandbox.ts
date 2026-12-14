@@ -371,6 +371,8 @@ export async function writeDemoPlans(projectRoot: string): Promise<void> {
     path.join(blueprintRoot, "project-plan.md"),
     `# Project Plan
 
+**Requirements source:** docs/requirements.md
+
 ## 1. Problem - What problem are we solving?
 
 Build a small personal task tracker that makes quick daily tasks easy to add,
@@ -425,6 +427,20 @@ plus \`npm run build\` for verification. External deployment is out of scope.
 - [ ] 1. **Task list foundation** - add tasks, render the list, validate input, and show an empty state
 - [ ] 2. **Task actions** - mark tasks complete, delete tasks, and show remaining task count
 - [ ] 3. **Persistence and filters** - save tasks in localStorage and filter all, active, or completed tasks
+`
+  );
+  const docsRoot = path.join(projectRoot, "docs");
+  await fs.mkdir(docsRoot, { recursive: true });
+  await fs.writeFile(
+    path.join(docsRoot, "requirements.md"),
+    `# Task Tracker Requirements
+
+- The add button is labeled "Add task".
+- With no tasks, the list shows "Nothing to do yet. Add your first task above."
+- Adding a blank task shows the error "Enter a task before adding it."
+- Task text is trimmed and limited to 120 characters.
+- The remaining count reads "1 task left" for one task and "<n> tasks left" otherwise.
+- The filter buttons are labeled "All", "Active", and "Completed".
 `
   );
 }
