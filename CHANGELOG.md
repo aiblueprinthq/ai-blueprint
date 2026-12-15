@@ -3,6 +3,36 @@
 Notable changes to AI Blueprint are documented here. Release dates reflect the
 published `create-ai-blueprint` package.
 
+## [Unreleased]
+
+### Added
+
+- Specs copy exact wording from your own PRD or spec. The project plan has a
+  new `Requirements source` line. Save your document in the repository as a
+  Markdown or text file, put its path on that line, and run `/overview`.
+  Feature and Fix then read it directly and copy the lines that apply into a
+  `Requirements` section of the spec word for word, so copy, labels, routes,
+  status codes, limits, and formats reach the build unchanged. Overview names
+  the source and does not restate it. Implement and Check hold the build to
+  the copied lines, and a near match to a literal value fails. A named file
+  that is missing stops Feature and Fix, and Blueprint Doctor reports it.
+- The build plan still decides what gets built. Overview now reads the named
+  document and lists any feature it describes that the build plan lacks. It
+  proposes a checklist line for each and adds only the ones you approve. A
+  feature you decline is recorded so it is not proposed again.
+- Recorded answers. When you answer a product question during Feature,
+  Implement, or Fix, the answer is written to
+  `blueprint/context/decisions.md` in your words, without an approval stop, and
+  the reply lists what was recorded. Later features read every recorded
+  decision, so an answer given during one feature is no longer lost to the
+  next. Blueprint creates the file on the first answer and commits each change
+  with the work.
+- The two plans stay the only files you fill in. A project with no
+  `Requirements source` line, or with the line left at `none`, behaves as
+  before. To use a PRD in an existing project, add the line
+  `**Requirements source:** <path>` near the top of
+  `blueprint/project-plan.md` and run `/overview`.
+
 ## [1.17.0] - 2026-11-22
 
 ### Added

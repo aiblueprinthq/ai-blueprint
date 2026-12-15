@@ -24,8 +24,8 @@ nothing - it runs the app and reports what it saw.
 ## Input
 
 Optional: a specific thing to check (a step, a flow, a URL). With no argument,
-verify the whole current feature against every "done when" in
-`blueprint/context/current-feature.md`.
+verify the whole current feature against every "done when" and every
+Requirements line in `blueprint/context/current-feature.md`.
 
 ## Step 1 - build the checklist
 
@@ -37,9 +37,13 @@ The quality-gate config controls automatic invocation only. An explicit `/check`
 or `$check` request always runs.
 
 Read `blueprint/context/current-feature.md`. Pull the observable "done when"
-criteria from the build steps (and any acceptance notes in the Testing section).
+criteria from the build steps (and any acceptance notes in the Testing section),
+plus every line under the spec's `Requirements` section when it has one. Those
+lines are the user's exact wording, copied from their requirements source.
 Turn them into a concrete checklist of claims to prove - each one a specific,
-observable behavior, not "it works". If the user named one thing, scope to that.
+observable behavior, not "it works". Check a literal value as written: the same
+text, label, route, status code, limit, or format, not something close to it.
+If the user named one thing, scope to that.
 
 If there's no current feature spec, ask what to verify rather than guessing.
 
@@ -91,7 +95,8 @@ Give a short, honest verdict, one line per checklist item:
     [fail] PDF border missing - printBackground not set; screenshot: pdf-no-border.png
     [skip] Vercel render - can't verify locally (feature 9)
 
-Then state the bottom line: are all the feature's done-whens proven, or not yet.
+Then state the bottom line: are all the feature's done-whens and Requirements
+lines proven, or not yet.
 
 - All proven -> update only the `**Status:**` line in
   `blueprint/context/current-feature.md` to `verified`, then say it is ready for
@@ -113,8 +118,9 @@ Do not change the spec, checkboxes, findings, or product files from `/check`.
   a screenshot, output, a response. No assumed passes from reading the code.
 - **Honest over green.** "Couldn't verify" and "failed" are valid, useful results.
   Faking a pass defeats the entire gate.
-- **Check the spec, not vibes.** Verify against the done-whens in
-  `current-feature.md`, so "works" means what the spec said it would do.
+- **Check the spec, not vibes.** Verify against the done-whens and Requirements
+  lines in `current-feature.md`, so "works" means what the spec said it would
+  do. A near match to a literal value is a fail.
 
 ## Formatting
 

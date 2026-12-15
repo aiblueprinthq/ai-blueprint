@@ -177,7 +177,8 @@ For each step:
 6. Repair failures within scope, rerun affected evidence, and check off the step
    only when it passes.
 7. When `workflow.checkpointCommits` is `enabled`, create a conventional local
-   checkpoint commit containing that passing step and its checked spec state.
+   checkpoint commit containing that passing step, its checked spec state, and
+   a changed `blueprint/context/decisions.md`.
    When disabled, keep the work uncommitted until feature completion.
 
 Never collapse an oversized step into an unreadable diff. Split the step in the
@@ -244,7 +245,8 @@ When independent review is selected, ensure application code is in a clean
 immutable checkpoint. First rerun final verification and the selected Check
 gate and set the spec status to `verified`. Include the exact spec when tracked;
 an intentionally ignored spec uses Audit's local `Spec snapshot` contract
-without changing visibility. This review checkpoint is covered by Continuous
+without changing visibility. Include a changed or newly created
+`blueprint/context/decisions.md` unless Git ignores it. This review checkpoint is covered by Continuous
 Mode's scoped local lifecycle authority even when step checkpoint commits are
 disabled. Then follow
 `/audit independent current`. With `review.independentExecution: "automatic"`,

@@ -116,7 +116,8 @@ checkout keeps its own
 active work items in the same working directory or replace another worker's
 active spec.
 
-Parallel branches may both update `blueprint/build-plan.md`; resolve any normal
+Parallel branches may both update `blueprint/build-plan.md`, and both may
+record decisions in `blueprint/context/decisions.md`; resolve any normal
 Git conflict when the later branch lands. Use `git.landing: "pull-request"` when
 the default branch is protected or several isolated checkouts are active. This
 model intentionally does not add per-item state folders or automatic agent
@@ -136,6 +137,26 @@ demonstration and never replaces tests, Verify, or Check. `/check demo` shows
 that path running live; it is not verification and never stands in for the
 user's acceptance.
 
+Exact product detail lives in the requirements source: your own PRD or spec,
+saved in the repository as a Markdown or text file. Name it on the
+`**Requirements source:**` line of `blueprint/project-plan.md`, with its path
+from the project root, then run `/overview`. `/feature` and `/fix` read the
+source directly and copy the lines that apply into the spec's `Requirements`
+section word for word. `/overview` points to the source and never restates it.
+`/implement` and `/check` hold the build to the copied lines, with literal
+values exactly as written. `none`, an empty value, or no line means the project
+has no requirements source, and a named file that is missing stops `/feature`
+and `/fix`. The build plan still decides what gets built: `/overview` proposes
+a build-plan line for any feature the source describes that the plan lacks, and
+adds it only after you approve.
+
+When you answer a product question during `/feature`, `/implement`, or `/fix`,
+the answer is recorded in `blueprint/context/decisions.md`, in your words and
+without an approval stop. The reply lists what was recorded. Each line starts
+with the build-plan items it touches, or `all`, and later features read every
+line. Blueprint creates the file on the first answer and commits each change
+with the work. Edit or remove a line whenever a decision changes.
+
 Progress lives in files, not the chat: `current-feature.md` holds the spec with
 each step checked off as it's done, and Git holds the code. After a context
 clear, a fresh `/implement` or `$implement` run continues from the first
@@ -152,7 +173,7 @@ Core skills:
 
 ### Build
 
-- `feature` - turn a build-plan item into a spec, or propose a reviewed plan addition for a genuinely new feature
+- `feature` - turn a build-plan item into a spec that copies exact wording from the requirements source, or propose a reviewed plan addition for a genuinely new feature
 - `implement` - build the current spec one small, reviewed step at a time
 - `check` - prove the current spec against the running app, use `check guide`
   for a read-only manual review guide: where to go, what to click, what to

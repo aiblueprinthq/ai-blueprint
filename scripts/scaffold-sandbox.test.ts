@@ -116,7 +116,14 @@ test("adds realistic plans that are ready for overview", async () => {
       "utf8"
     );
 
+    const requirements = await fs.readFile(
+      path.join(workspace, "docs", "requirements.md"),
+      "utf8"
+    );
+
     assert.match(projectPlan, /personal task tracker/);
+    assert.match(projectPlan, /^\*\*Requirements source:\*\* docs\/requirements\.md$/m);
+    assert.match(requirements, /Enter a task before adding it\./);
     assert.equal(buildPlan.match(/^- \[ \]/gm)?.length, 3);
     assert.doesNotMatch(buildPlan, /Feature one|Feature two|description/);
   } finally {

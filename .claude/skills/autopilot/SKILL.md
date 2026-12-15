@@ -176,8 +176,9 @@ For every step:
 5. Fix obvious issues and rerun the failed checks.
 6. Mark the step checked in `current-feature.md` only after the step passes.
 7. When `workflow.checkpointCommits: "enabled"`, create a checkpoint commit on
-   the feature or fix branch for the passing step. Include the code, tests, and
-   the updated `current-feature.md` checkbox. Use a conventional message such as
+   the feature or fix branch for the passing step. Include the code, tests,
+   the updated `current-feature.md` checkbox, and a changed
+   `blueprint/context/decisions.md`. Use a conventional message such as
    `feat: checkpoint mock snapshot route` or `fix: checkpoint stale service
    filter`. Keep the message about the step, not about Autopilot. When the value
    is `disabled`, leave the passing step uncommitted for the final review.
@@ -224,7 +225,8 @@ automatic isolated reviewer; it does not change when the gate is selected.
 When selected, do not review the builder's work in this session. Ensure
 application code is in an approved clean checkpoint. Include the verified spec
 when tracked; an intentionally ignored spec uses Audit's local `Spec snapshot`
-contract without changing visibility. Then follow Phase A of
+contract without changing visibility. Include a changed or newly created
+`blueprint/context/decisions.md` unless Git ignores it. Then follow Phase A of
 `/audit independent current`. With automatic execution, spawn and wait for the
 isolated reviewer, then validate its normal receipt. With manual execution, stop
 with the handoff. Autopilot may use its existing configured checkpoint authority

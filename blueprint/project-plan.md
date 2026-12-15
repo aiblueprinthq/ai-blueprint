@@ -7,6 +7,13 @@
 > planning session. The content is always yours to direct. When it is filled in,
 > run `/overview` to generate the project overview from this plus `build-plan.md`.
 
+**Requirements source:** none
+
+> Have a PRD or spec with exact wording? Save it in this repository as a
+> Markdown or text file, replace `none` above with its path from the project
+> root, such as `docs/PRD.md`, and run `/overview`. Feature specs then copy
+> the lines that apply word for word. Leave `none` if you have no such file.
+
 ## 1. Problem - What problem are we solving?
 
 Add the problem that this project solves and its main purpose

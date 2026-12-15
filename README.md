@@ -335,6 +335,26 @@ Two files remain the planning inputs you own:
 | `blueprint/project-plan.md` | Product direction, users, features, data, stack, business model, and UX decisions |
 | `blueprint/build-plan.md` | Ordered, high-level feature list with stable item numbers |
 
+To have specs copy exact wording from a PRD or spec you already have:
+
+1. Save it in the repository as a Markdown or text file, for example
+   `docs/PRD.md`. Convert a PDF or Word file first.
+2. Still fill in the two plans. The project plan stays the short what and why,
+   and the build plan stays the feature list. Do not paste the PRD into them.
+   The build plan decides what gets built: `/overview` lists any feature your
+   document describes that the build plan lacks, and adds it only if you
+   approve.
+3. Put the file's path on the `Requirements source` line in
+   `blueprint/project-plan.md`, replacing `none`.
+4. Run `/overview`, then `/feature` as usual.
+5. At spec review, read the spec's `Requirements` section. Those lines are
+   copied from your document. If one is missing, say so before you approve.
+
+When the document changes later, edit it and nothing else. The next `/feature`
+reads the new text. When you answer a product question during Feature,
+Implement, or Fix, Blueprint records the answer in
+`blueprint/context/decisions.md` so later features read it.
+
 Blueprint turns those inputs into project state that any installed adapter can
 read:
 
@@ -342,6 +362,7 @@ read:
 | --- | --- |
 | `blueprint/context/project-overview.md` | Durable project context generated from both plans |
 | `blueprint/context/current-feature.md` | The active feature or fix spec |
+| `blueprint/context/decisions.md` | Your recorded answers to product questions, created on the first answer |
 | `blueprint/context/findings.md` | Audit findings with durable IDs, severities, and statuses |
 | `blueprint/context/review.md` | Independent-review handoff and latest reviewer receipt |
 | `blueprint/history/` | Archived feature and fix records |

@@ -57,18 +57,24 @@ Gather the smallest packet that can answer what must be built:
    passage plus only the usage-model, data-model, stack, UI, security, or
    deployment passages it directly depends on. Do not read the whole overview
    by default.
-2. Inspect the repository once, starting from paths named by those passages.
+2. In the same batch as the target lookup, find the requirements source line
+   and read `blueprint/context/decisions.md`. Then read the named source. Both are
+   described under Requirements source below.
+3. Inspect the repository once, starting from paths named by those passages.
    Follow only relevant imports, callers, tests, schemas, and configuration.
    Batch related searches and reads when supported.
-3. Use the Commands section already loaded from `AGENTS.md`. Read it from disk
+4. Use the Commands section already loaded from `AGENTS.md`. Read it from disk
    only when it is absent or changed. Read only applicable sections of
    `blueprint/context/coding-standards.md`.
-4. Run the declared Verify command once when it exists. Record only observed
+5. Run the declared Verify command once when it exists. Record only observed
    results. Do not start a dev server.
 
 Finish context gathering in at most four tool rounds after this skill starts:
-target and overview matches, one batched repository inspection, applicable
-standards only if needed, and Verify. Combine or skip rounds when possible. Do
+target, overview matches, and requirements source; one batched repository
+inspection; applicable standards only if needed; and Verify. Reading a named
+requirements source may add one round, or two when it is 20,000 bytes or
+larger. Never skip the source to save a round. Combine or
+skip rounds when possible. Do
 not inspect other skill directories, `ai-interaction.md`, findings, review records,
 or templates during normal planned-feature work. The only history exception is
 this skill's `reference/build-history.md` and the selected feature's archive metadata
@@ -78,7 +84,40 @@ scratch code or run implementation probes while writing a spec. Put a check in t
 relevant build step when a repository detail cannot be confirmed from existing
 evidence.
 
-The plans and overview define product intent. The repository defines current
+### Requirements source
+
+The requirements source is the user's own PRD or spec. It holds exact product
+detail, and the spec copies from it word for word, because each paraphrase
+between the user's document and the build loses literal text the build must
+match.
+
+- `blueprint/project-plan.md` names the source on its
+  `**Requirements source:** <path>` line, relative to the project root. Search
+  the plan for that line only; do not read the plan.
+- No such line, an empty value, or `none` means there is no requirements
+  source. Continue without one.
+- A named file that is missing or unreadable stops this skill. Report the path
+  and write no spec. Do not carry on without it.
+
+Read the named source:
+
+- A file under 20,000 bytes: read it whole.
+- A file of 20,000 bytes or more: read its heading list first, then every
+  section that names this feature by number, title, or distinctive nouns, and
+  every section that names no single feature. Exact detail often sits under a
+  heading that never mentions the feature, such as a route table or a list of
+  page copy. When unsure whether a section applies, read it.
+
+Also read `blueprint/context/decisions.md` whole when it exists, whatever its
+size and whether or not a source is named. It holds the user's recorded
+answers to earlier product questions. The bracketed build-plan items that
+start a line are a hint, not a filter: a decision tagged for another item
+still applies when its text covers this feature.
+
+The requirements source, the plans, and the overview define product intent.
+Where they disagree, the requirements source outranks the overview, and a
+recorded decision outranks older source text. Name each conflict in the review
+handoff so the user can fix their source. The repository defines current
 reality. Do not invent presets, defaults, limits, permissions, money rules,
 destructive behavior, stored fields, or API contracts. A familiar label is not a
 complete contract when it has multiple reasonable meanings. Put unresolved
@@ -114,6 +153,30 @@ the product direction, users, data, stack, monetization, UI, or deployment. Wait
 for approval, update the plans, run the installed `overview` skill, and then
 resume this skill. Bugs and small unplanned changes belong in `/fix`.
 
+## Record the user's answers
+
+When the user answers a product question or states a product decision in
+chat, in this run or while reviewing the spec, write each answer to
+`blueprint/context/decisions.md` before doing anything else with it. An answer kept only in this spec or this conversation never reaches a
+later feature.
+
+- One line per answer, in the user's wording, starting with every build-plan
+  item the answer touches in brackets, such as
+  `- [3, 5] A tag is 1 to 30 characters.` Check the build plan when tagging.
+  Use `[all]` when the answer applies project-wide or when unsure.
+- Record every answer, including ones outside this feature, such as a user
+  answering several questions at once.
+- Replace an earlier decision that the new answer supersedes instead of adding
+  a second line.
+- Create the file with a `# Decisions` heading when it is missing. Never edit
+  the requirements source; it is the user's document.
+- Do not stop for approval. List what was recorded in the reply.
+- When an answer changes behavior a completed feature already shipped, say so
+  in the same reply and name `/fix` for it.
+
+Then copy the answers that apply to this feature into the spec's
+`Requirements` section and resolve their `Open questions` entries.
+
 ## Write the final spec once
 
 Before review, allocate the selected stable feature ID's build attempt using
@@ -124,7 +187,8 @@ title suffix, file count, or timestamps.
 
 Draft and critique in context, then write
 `blueprint/context/current-feature.md` once. A later write is only for a
-mechanical correction, a selected spec check, or a user-requested revision. Record `**Branch:**` with the
+mechanical correction, a selected spec check, a user-requested revision, or an
+answer recorded under Record the user's answers. Record `**Branch:**` with the
 full configured feature branch. The first heading and build-plan identity must
 use this canonical form:
 
@@ -139,6 +203,7 @@ Then use these section headings:
 
 - Goal
 - Design reference, only for visual or replication work
+- Requirements, only when a source line or recorded decision applies
 - In scope
 - Out of scope
 - Build loop
@@ -155,6 +220,15 @@ names observable behavior and the relevant check. Follow `workflow.stepReview`
 and `workflow.checkpointCommits` from config in the Build loop, and describe a
 checkpoint commit as a per-step choice the user picks in `/implement`, never an
 automatic step. `/complete` creates the final feature commit.
+
+`Requirements` holds every requirements-source line and recorded decision that
+applies to this feature, copied word for word. Keep literal values exactly as
+written: text, labels, routes, status codes, limits, and formats. Do not
+paraphrase, summarize, merge, or correct a line. Copy a table row together with
+its header row so each value keeps its meaning. Every copied line must be
+covered by a `Done when` that uses the same literal values. Leave the section
+out when nothing applies. A material choice the source does not settle still
+goes under `Open questions`.
 
 The spec must preserve every explicit contract in the feature packet, including
 applicable project-wide UX and security requirements. Do not discard a required
@@ -189,6 +263,9 @@ Before the single write, check these failure classes:
 - Missing happy, loading, empty, invalid, denied, and unexpected-error behavior
   that applies to the feature.
 - A product contract from the packet that was omitted, weakened, or contradicted.
+- A requirements-source line or recorded decision that applies to this feature
+  is missing from the spec, paraphrased, or contradicted, or no `Done when`
+  uses its literal values.
 - Scope added from guesswork or pulled forward from a later feature.
 - A proposed abstraction, dependency, service, configuration surface,
   compatibility layer, or security mechanism lacks a current requirement, or
