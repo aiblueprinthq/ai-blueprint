@@ -7,6 +7,9 @@
 **Requirements source:** <path of the requirements source; omit this line when
 the project has none. Never restate the source's content in this overview.>
 
+**Earlier plans:** <path of the earlier plans; omit this line when the project
+has none. Never summarize them in this overview.>
+
 ## Problem
 
 The problem this solves, distilled from project-plan.md section 1. Two or three

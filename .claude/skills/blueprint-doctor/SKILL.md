@@ -176,6 +176,9 @@ Gather these, then summarize. Do not dump file contents.
      unreadable, with its path, because `/feature` and `/fix` stop on it. A
      missing `blueprint/context/decisions.md` is healthy: the workflow
      creates it when the user first answers a product question.
+   - Read the `**Earlier plans:**` line the same way. No such line, an empty
+     value, or `none` is healthy. Report a named file or folder that is
+     missing as "review", because `/feature` can't consult it.
    - Check whether `blueprint/build-plan.md` is a numbered checkbox list. Raw
      bullets are allowed as a first draft, but they should be normalized by
      `/overview` before the build loop starts.
@@ -292,6 +295,8 @@ Choose the repair order in this priority:
   this is an early project.
 - Named requirements source is missing or unreadable -> restore that file, or
   correct the `Requirements source` line in `blueprint/project-plan.md`.
+- Named earlier plans are missing -> restore them, or correct the
+  `Earlier plans` line in `blueprint/project-plan.md`.
 - Plans are placeholders -> fill `blueprint/project-plan.md` and
   `blueprint/build-plan.md`.
 - Overview missing or stale -> run `/overview`.

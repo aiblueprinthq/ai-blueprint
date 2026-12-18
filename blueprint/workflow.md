@@ -151,6 +151,14 @@ and `/fix`. The build plan still decides what gets built: `/overview` proposes
 a build-plan line for any feature the source describes that the plan lacks, and
 adds it only after you approve.
 
+When you start a new version, copy both plans into a folder such as
+`blueprint/archive/v1/`, trim the project plan to what is still true, and name
+that folder on the `**Earlier plans:**` line of `blueprint/project-plan.md`.
+Keep completed build-plan items checked and keep their numbers, because
+archived specs refer to them. `/overview` points to the earlier plans without
+reading them. `/feature` searches them for each feature's subject, reads only
+the matching sections, and names any earlier decision the feature reverses.
+
 When you answer a product question during `/feature`, `/implement`, or `/fix`,
 the answer is recorded in `blueprint/context/decisions.md`, in your words and
 without an approval stop. The reply lists what was recorded. Each line starts

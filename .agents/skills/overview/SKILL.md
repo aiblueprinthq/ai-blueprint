@@ -50,6 +50,12 @@ line, an empty value, or `none` means there is no requirements source. This
 skill points to the source and never restates it, because `/feature` and
 `/fix` read it directly and copy from it word for word.
 
+A fourth input is optional: earlier plans, frozen copies of the plans from
+earlier versions. `project-plan.md` names a file or folder on its
+`**Earlier plans:** <path>` line, relative to the project root. No such line,
+an empty value, or `none` means there are none. This skill never reads them,
+and they are not part of the fingerprint.
+
 If `project-plan.md` is missing or still a placeholder, ask the user to supply
 their project decisions. This skill distills plans; it does not invent them.
 For a missing or placeholder-only build plan, follow Step 2's reviewed
@@ -174,6 +180,9 @@ only: a change to the requirements source or to
   relationships, for the build-plan comparison in Step 2, and to report
   conflicts with the plans. Omit the line when
   there is no requirements source.
+- **Point to earlier plans.** When the project plan names earlier plans, add
+  one line under the description: `**Earlier plans:** <path>`. Do not read or
+  summarize them; `/feature` searches them for each feature's subject. Omit the line when there are none.
 - **Make the data model concrete.** Turn the plan's data list into actual
   models with fields, types, and relationships, derived from the features that
   use them. This is the most valuable thing the overview adds.

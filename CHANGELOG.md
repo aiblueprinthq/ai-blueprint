@@ -3,6 +3,19 @@
 Notable changes to AI Blueprint are documented here. Release dates reflect the
 published `create-ai-blueprint` package.
 
+## [Unreleased]
+
+### Added
+
+- Start a new version without losing the old plans. Copy both plans into a
+  folder such as `blueprint/archive/v1/`, trim the project plan to what is
+  still true, and put the folder's path on the new `Earlier plans` line in the
+  project plan. `/overview` points to the earlier plans without reading them.
+  `/feature` searches them for each feature's subject, reads only the matching
+  sections, and names any earlier decision the feature reverses. Keep completed build-plan items checked and keep
+  their numbers. A project with no `Earlier plans` line, or with the line left
+  at `none`, behaves as before.
+
 ## [1.18.1] - 2026-12-18
 
 ### Fixed
