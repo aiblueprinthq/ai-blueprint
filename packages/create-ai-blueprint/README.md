@@ -369,7 +369,7 @@ explicit `/continuous` or `$continuous` request starts the multi-feature loop.
 
 `review.independentExecution` defaults to `automatic`, which uses a fresh
 isolated reviewer child when a selected independent-review gate runs
-and the active adapter can expose its exact reviewer identity and model. When it
+and the active adapter can prove fresh context and completion. When it
 cannot, Blueprint preserves the request and stops with the manual fresh-session
 handoff. Set it to `manual` to always use that handoff. The setting changes
 execution only; `qualityGates` still decides when independent review is selected.

@@ -76,6 +76,20 @@ test("parseIndependentReview accepts Google Antigravity reviewer metadata", () =
   assert.equal(review.reviewerAdapter, "antigravity");
 });
 
+test("parseIndependentReview accepts other for a runtime without its own adapter", () => {
+  const review = parseIndependentReview(
+    reviewRecord("passed", true)
+      .replace("**Prepared by:** codex", "**Prepared by:** other")
+      .replace("**Requested reviewer:** claude", "**Requested reviewer:** other")
+      .replace("**Reviewer adapter:** claude", "**Reviewer adapter:** other")
+  );
+
+  assert.equal(review.state, "passed");
+  assert.equal(review.preparedBy, "other");
+  assert.equal(review.requestedReviewer, "other");
+  assert.equal(review.reviewerAdapter, "other");
+});
+
 test("parseIndependentReview keeps legacy pending and completed reviews manual-only", () => {
   const pending = parseIndependentReview(reviewRecord("pending"));
   assert.equal(pending.state, "pending");
@@ -325,6 +339,49 @@ test("readIndependentReview rejects an incorrect base and reviewer model", async
     )
   );
   assert.equal((await readIndependentReview(projectRoot)).freshness, "current");
+});
+
+test("readIndependentReview accepts an unknown model but still rejects a known mismatch", async (t) => {
+  const projectRoot = await createProject(t);
+  const currentWork = await fs.readFile(
+    path.join(projectRoot, "blueprint", "context", "current-feature.md"),
+    "utf8"
+  );
+  const target = await runGit(projectRoot, ["rev-parse", "HEAD"]);
+  const base = await runGit(projectRoot, ["rev-parse", "main"]);
+  const specHash = createHash("sha256").update(currentWork).digest("hex");
+  const reviewPath = path.join(projectRoot, "blueprint", "context", "review.md");
+  const unknown = "unknown (runtime did not expose exact model)";
+  const runtimeDefault = "runtime default (exact model not known until reviewer starts)";
+  const completed = reviewRecord("passed", true, {
+    requested: "automatic",
+    actual: "automatic",
+    context: "fresh subagent"
+  })
+    .replaceAll(TARGET, target)
+    .replaceAll(BASE, base)
+    .replaceAll(SPEC_HASH, specHash);
+  const withModels = (requested: string, reviewer: string) => completed
+    .replace("**Requested model:** claude-opus", `**Requested model:** ${requested}`)
+    .replace("**Reviewer model:** claude-opus", `**Reviewer model:** ${reviewer}`);
+
+  for (const [requested, reviewer] of [
+    [unknown, unknown],
+    [runtimeDefault, unknown],
+    ["claude-opus", unknown],
+    [unknown, "claude-opus"]
+  ] as const) {
+    await fs.writeFile(reviewPath, withModels(requested, reviewer));
+    const review = await readIndependentReview(projectRoot);
+    assert.equal(review.state, "passed", `${requested} -> ${reviewer}`);
+    assert.equal(review.freshness, "current", `${requested} -> ${reviewer}`);
+  }
+
+  await fs.writeFile(reviewPath, withModels(unknown, "claude-sonnet"));
+  assert.equal((await readIndependentReview(projectRoot)).freshness, "current");
+
+  await fs.writeFile(reviewPath, withModels("claude-opus", "claude-sonnet"));
+  assert.equal((await readIndependentReview(projectRoot)).freshness, "stale");
 });
 
 test("readIndependentReview binds an ignored Unicode CRLF spec to exact local bytes", async (t) => {
