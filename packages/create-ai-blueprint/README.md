@@ -387,6 +387,9 @@ execution only; `qualityGates` still decides when independent review is selected
 The automatic reviewer is a generic child of the current runtime and reads the
 installed project's Audit skill and review contract. Blueprint does not require
 or discover a global agent role, skill, or prompt.
+It runs on the runtime's default model and reasoning effort, and Audit says
+which model will review before starting it. Ask for a different reviewer model
+or effort and Audit gives you the manual handoff with that choice instead.
 New requests record requested execution and completed receipts record actual
 execution. Automatic-to-manual fallback is explicit, and legacy receipts remain
 compatible only as fresh-session manual reviews.

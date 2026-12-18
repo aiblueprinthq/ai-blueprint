@@ -454,6 +454,9 @@ always prepare the fresh-session handoff.
 The automatic reviewer is a generic child of the current runtime, instructed
 only by the installed project's Audit skill and review contract. No global agent
 role, skill, or prompt installation is required or discovered.
+It runs on the runtime's default model and reasoning effort, and Audit says
+which model will review before starting it. Ask for a different reviewer model
+or effort and Audit gives you the manual handoff with that choice instead.
 New requests bind the selected execution mode and receipts bind what actually
 ran. This prevents an unbound subagent claim from satisfying the gate while
 preserving older fresh-session receipts.

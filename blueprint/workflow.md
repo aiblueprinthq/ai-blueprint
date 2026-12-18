@@ -60,6 +60,10 @@ policy still decides whether review is selected.
 The automatic path spawns a generic child through the current runtime and gives
 it the installed project-local Audit skill and review contract. It never requires
 or discovers global agent roles, skills, or prompts.
+The child runs on the runtime's default model and reasoning effort, and Audit
+says which model will review before starting it. When you ask for a different
+reviewer model or effort, Audit uses the manual handoff with your choice instead
+of starting the child.
 New review requests record requested execution and completed receipts record
 actual execution. Manual uses `fresh session`; automatic uses `fresh subagent`;
 an explicit automatic fallback records actual manual with `fresh session`.

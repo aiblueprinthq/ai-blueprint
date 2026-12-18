@@ -3,6 +3,18 @@
 Notable changes to AI Blueprint are documented here. Release dates reflect the
 published `create-ai-blueprint` package.
 
+## [Unreleased]
+
+### Fixed
+
+- Automatic independent review now tells you which tool and model will review
+  before it starts the reviewer, and says so when that is the tool's default.
+  The reviewer always runs on the tool's default model and reasoning effort.
+  If you ask for a different reviewer model or effort, Audit gives you the
+  manual fresh-session handoff with your choice instead of quietly using the
+  default. The manual handoff also names the model, and the reasoning effort
+  when you chose one, to open the reviewer session with.
+
 ## [1.19.0] - 2026-12-18
 
 ### Added

@@ -266,6 +266,10 @@ request and receipt keep both execution fields absent.
      access to the same ignored spec/snapshot inputs cannot be confirmed, use
      the manual path in the original checkout. A child that cannot see its
      exact model is not a reason to fall back; it records the unknown sentinel.
+     The child starts on the runtime's default model and reasoning effort;
+     never choose another model or effort for it. If the user asked in this
+     session for a reviewer model or reasoning effort other than that default,
+     use the manual path with their choice instead of starting the child.
 4. Record the full target SHA, full merge-base SHA, the exact local base ref
    used to calculate it, exact spec SHA-256, current adapter and model,
    requested reviewer adapter and model, requested execution from
@@ -279,7 +283,10 @@ request and receipt keep both execution fields absent.
    such as `GPT-5`. If the runtime does not expose an exact identifier, record
    `unknown (runtime did not expose exact model)` instead of guessing. When the
    reviewer runtime cannot select a specific model before opening the session,
-   record the exact runtime-default sentinel from the contract above.
+   record the exact runtime-default sentinel from the contract above. For
+   `automatic`, `Requested model` is the model the child will start on: the
+   builder's own model when the runtime starts children on it, otherwise the
+   runtime-default sentinel.
 5. Execute the configured path:
    - For `manual`, set dashboard activity to `ready` and give the exact handoff
      command for the selected adapter. Claude Code and Google Antigravity use
@@ -287,9 +294,12 @@ request and receipt keep both execution fields absent.
      Copilot and OpenCode receive the equivalent plain-language instruction.
      Tell the user to open a fresh session in the original checkout with only the
      handoff, not the builder chat. Include target/base SHAs and, when present,
-     the exact snapshot path and spec hash.
+     the exact snapshot path and spec hash. Name the model to open that session
+     with and, when the user chose one, the reasoning effort.
    - For `automatic`, freeze all parent product, test, spec, and config changes.
-     Start one generic isolated child without the builder transcript. Instruct
+     Before starting the child, tell the user in one line which adapter and
+     model will review, from `Requested reviewer` and `Requested model`, saying
+     plainly when that is the runtime default. Start one generic isolated child without the builder transcript. Instruct
      it to read the project-local Audit skill and
      `audit/reference/independent-review.md` from the current adapter tree, then
      execute Phase B using the same local spec/snapshot inputs against the
