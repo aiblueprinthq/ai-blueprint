@@ -355,6 +355,17 @@ reads the new text. When you answer a product question during Feature,
 Implement, or Fix, Blueprint records the answer in
 `blueprint/context/decisions.md` so later features read it.
 
+When the project plan has grown across versions, start a new version:
+
+1. Copy both plans into a folder such as `blueprint/archive/v1/`.
+2. Trim `blueprint/project-plan.md` to what is still true. Keep completed
+   build-plan items checked and keep their numbers.
+3. Put the folder's path on the `Earlier plans` line in
+   `blueprint/project-plan.md`, replacing `none`, and run `/overview`.
+
+Feature searches the earlier plans for each feature's subject, reads only the
+matching sections, and tells you when a feature reverses an earlier decision.
+
 Blueprint turns those inputs into project state that any installed adapter can
 read:
 

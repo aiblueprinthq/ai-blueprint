@@ -56,8 +56,8 @@ Gather the smallest packet that can answer what must be built:
    passage plus only the usage-model, data-model, stack, UI, security, or
    deployment passages it directly depends on. Do not read the whole overview
    by default.
-2. In the same batch as the target lookup, find the requirements source line
-   and read `blueprint/context/decisions.md`. Then read the named source. Both are
+2. In the same batch as the target lookup, find the requirements source and
+   earlier plans lines and read `blueprint/context/decisions.md`. Then read the named source. Both are
    described under Requirements source below.
 3. Inspect the repository once, starting from paths named by those passages.
    Follow only relevant imports, callers, tests, schemas, and configuration.
@@ -112,6 +112,16 @@ size and whether or not a source is named. It holds the user's recorded
 answers to earlier product questions. The bracketed build-plan items that
 start a line are a hint, not a filter: a decision tagged for another item
 still applies when its text covers this feature.
+
+The plan's `**Earlier plans:** <path>` line names a file or folder of frozen
+plans from earlier versions. No such line, an empty value, or `none` means
+there are none. Never read them whole. In the repository inspection batch,
+search them for the feature's distinctive nouns and read only the matching
+sections, plus anything the user asks about. No match means they hold nothing
+for this feature. A named path that is missing does not stop this skill; say so
+in the review handoff. The current plans outrank earlier plans. When this
+feature changes, removes, or brings back something an earlier version shipped
+or decided, name that earlier decision in the review handoff.
 
 The requirements source, the plans, and the overview define product intent.
 Where they disagree, the requirements source outranks the overview, and a

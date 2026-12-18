@@ -14,6 +14,14 @@
 > root, such as `docs/PRD.md`, and run `/overview`. Feature specs then copy
 > the lines that apply word for word. Leave `none` if you have no such file.
 
+**Earlier plans:** none
+
+> Starting a new version? Copy both plans into a folder such as
+> `blueprint/archive/v1/`, trim this plan to what is still true, and replace
+> `none` above with that folder's path. Keep completed build-plan items checked
+> and keep their numbers. Feature searches the earlier plans for each
+> feature's subject and reads only the sections that match.
+
 ## 1. Problem - What problem are we solving?
 
 Add the problem that this project solves and its main purpose

@@ -435,6 +435,9 @@ async function validateVerificationContract(): Promise<void> {
         "absent, unanswered, or contains only worksheet prompts",
         "Never create additional generated context files",
         "Point to the requirements source, never restate it",
+        "**Point to earlier plans.**",
+        "`**Earlier plans:** <path>`",
+        "This skill never reads them,\nand they are not part of the fingerprint",
         "`**Requirements source:** <path>`",
         "Do not copy or summarize the source's copy, labels, routes, limits, error messages, or formats",
         "feature and fix specs read the requirements source directly",
@@ -645,7 +648,10 @@ async function validateVerificationContract(): Promise<void> {
         "Use `[all]` when the answer applies project-wide or when unsure",
         "Do not stop for approval. List what was recorded in the reply",
         "No such line, an empty value, or `none` means there is no requirements source",
-        "Also read `blueprint/context/decisions.md` whole when it exists"
+        "Also read `blueprint/context/decisions.md` whole when it exists",
+        "`**Earlier plans:** <path>` line names a file or folder",
+        "Never read them whole",
+        "The current\nplans outrank earlier plans"
       ]
     ],
     [
@@ -942,7 +948,9 @@ async function validateVerificationContract(): Promise<void> {
         "## 9. Usage model and constraints (optional)",
         "Unknown does not mean enterprise, hostile, multi-tenant, or single-user",
         "**Requirements source:** none",
-        "replace `none` above with its path from the project"
+        "replace `none` above with its path from the project",
+        "**Earlier plans:** none",
+        "Keep completed build-plan items checked\n> and keep their numbers"
       ]
     ],
     [
@@ -956,6 +964,7 @@ async function validateVerificationContract(): Promise<void> {
         "Try guide defaults to\n`when-testable`",
         "defaults to\n`automatic`",
         "Put the file's path on the `Requirements source` line",
+        "Put the folder's path on the `Earlier plans` line",
         "The build plan decides what gets built",
         "Blueprint records the answer in `blueprint/context/decisions.md`"
       ]
@@ -982,6 +991,7 @@ async function validateVerificationContract(): Promise<void> {
         "does not require or discover a global agent role",
         "new projects default to `when-testable`",
         "Put the file's path on the `Requirements source` line",
+        "Put the folder's path on the `Earlier plans` line",
         "Blueprint records the answer in `blueprint/context/decisions.md`"
       ]
     ]
