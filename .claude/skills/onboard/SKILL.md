@@ -240,8 +240,8 @@ instead of guessing, such as:
 - whether a selected independent review should use the default automatic
   isolated reviewer or `review.independentExecution: "manual"` for a
   fresh-session handoff. Explain that automatic execution uses a fresh isolated
-  reviewer only when the active adapter can expose its exact identity and model,
-  and otherwise stops with the manual handoff
+  reviewer only when the active adapter can start one and wait for it, and
+  otherwise stops with the manual handoff
 
 If no changes are needed, say so.
 

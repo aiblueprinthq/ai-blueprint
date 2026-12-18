@@ -22,13 +22,16 @@ _No independent review requested. Run `/audit independent current` to prepare on
 Use full commit SHAs, the exact permitted base ref used to calculate the merge base,
 a lowercase SHA-256 hash of the exact
 `blueprint/context/current-feature.md` bytes, an ISO-8601 timestamp, and one of
-`codex`, `claude`, `copilot`, `opencode`, or `antigravity` for each adapter field.
+`codex`, `claude`, `copilot`, `opencode`, `antigravity`, or `other` for each
+adapter field. Use `other` only for a runtime without its own Blueprint adapter
+that runs an installed adapter's project-local skills, never for one of the five
+named tools.
 Model fields use the full identifier exposed by runtime or session metadata,
-not a generic family label. When unavailable, record
+not a generic family label. When unavailable, record the unknown sentinel
 `unknown (runtime did not expose exact model)` instead of guessing. When the
 review runtime cannot select a specific model before the session starts, use
 `runtime default (exact model not known until reviewer starts)` for Requested
-model and record the exact runtime model in the completed receipt.
+model and record the reviewer's model in the completed receipt.
 
 A pending request without `Requested execution` is a legacy manual request.
 Never auto-upgrade it or send it to a subagent. Complete it only from a fresh
@@ -123,7 +126,7 @@ Keep the request fields unchanged and replace `pending` with `passed` or
 
 ```markdown
 **Reviewer adapter:** <adapter>
-**Reviewer model:** <exact model reported by the reviewer runtime>
+**Reviewer model:** <exact model reported by the reviewer runtime, or the unknown sentinel>
 **Reviewer context:** <fresh session or fresh subagent>
 **Actual execution:** <manual or automatic>
 **Reviewed at:** <ISO-8601 timestamp>
@@ -185,16 +188,19 @@ A receipt is current only when all of these hold:
 - No tracked, staged, unstaged, or untracked path differs from the target except
   `blueprint/context/review.md` and `blueprint/context/findings.md`.
 - The completed reviewer adapter matches `Requested reviewer`.
-- The completed reviewer model exactly matches `Requested model`, unless the
-  request explicitly selected the runtime-default sentinel above. In that case,
-  `Reviewer model` must still contain the exact model exposed after the reviewer
-  session starts, never the sentinel itself.
+- When `Requested model` and `Reviewer model` are both exact identifiers, they
+  match exactly. `Requested model` may instead hold the unknown or
+  runtime-default sentinel above, and `Reviewer model` may hold
+  `unknown (runtime did not expose exact model)` only when the reviewer runtime
+  did not expose its model. Either sentinel skips this comparison.
+  `Reviewer model` is never the runtime-default sentinel, a guess, or a family
+  label.
 - `Reviewer context` is exactly `fresh session` or `fresh subagent`. A subagent
   receipt is valid only when the runtime started it without the builder
-  transcript and exposed its exact adapter and model. The automatic child is a
-  generic current-runtime child instructed from the project-local Audit skill
-  and this project-local contract. It never depends on a global role, skill,
-  prompt, or another workflow.
+  transcript. The automatic child is a generic current-runtime child
+  instructed from the project-local Audit skill and this project-local
+  contract. It never depends on a global role, skill, prompt, or another
+  workflow.
 - `Requested execution` and `Actual execution` form one of the allowed pairings
   above. New requests always record the requested value, and new receipts always
   record the actual value.
@@ -208,7 +214,10 @@ just to capture ignored spec changes or edit a passed receipt into a new review.
 
 The adapter, model, and context fields are declared metadata. Blueprint proves
 the target and staleness, but it cannot cryptographically prove that a separate
-agent or fresh context performed the review.
+agent or fresh context performed the review. An unknown reviewer model proves
+even less, because Blueprint cannot tell whether a different model than the one
+requested ran the review. The receipt is still valid, and every report of it
+says the model is unknown.
 
 ## Phase A - prepare the handoff
 
@@ -248,14 +257,15 @@ request and receipt keep both execution fields absent.
      the current adapter as the fallback. Do not invent available models or
      offer an adapter that is not installed in the project.
    - For `automatic`, use only a live child-agent capability in the current
-     adapter that can start with no builder transcript, disclose the exact
-     reviewer adapter and model, and wait for completion. Spawn a generic fresh
-     isolated child through the current runtime. Do not discover, select, or
-     depend on a globally installed role, skill, prompt, or another workflow.
+     adapter that can start with no builder transcript and wait for
+     completion. Spawn a generic fresh isolated child through the current
+     runtime. Do not discover, select, or depend on a globally installed role,
+     skill, prompt, or another workflow.
      If the runtime cannot start that generic child from
-     project-local instructions, or capability, isolation, identity, model,
-     completion, or access to the same ignored spec/snapshot inputs cannot be
-     confirmed, use the manual path in the original checkout.
+     project-local instructions, or capability, isolation, completion, or
+     access to the same ignored spec/snapshot inputs cannot be confirmed, use
+     the manual path in the original checkout. A child that cannot see its
+     exact model is not a reason to fall back; it records the unknown sentinel.
 4. Record the full target SHA, full merge-base SHA, the exact local base ref
    used to calculate it, exact spec SHA-256, current adapter and model,
    requested reviewer adapter and model, requested execution from
@@ -302,13 +312,15 @@ reviewer session or automatic isolated reviewer produced a valid current receipt
 
 Use this phase when a current pending request exists.
 
-1. Confirm the current adapter matches `Requested reviewer`, the current model
-   matches `Requested model` unless the runtime-default sentinel was selected,
-   and a sentinel request now records the exact model exposed by the session,
-   `HEAD` matches `Target commit`, the recorded base ref still produces the
-   recorded merge base, the exact spec hash matches, and no path differs from
-   the target except `blueprint/context/review.md` and
-   `blueprint/context/findings.md`. When `Spec snapshot` is present, verify both
+1. Confirm the current adapter matches `Requested reviewer`; a runtime without
+   its own adapter is `other` and matches only `other`. When `Requested model`
+   is exact and the session exposes its model, confirm they match. A runtime
+   that does not expose its model is not a mismatch: continue and record the
+   unknown sentinel. Also confirm `HEAD` matches `Target commit`, the recorded
+   base ref still produces the recorded merge base, the exact spec hash
+   matches, and no path differs from the target except
+   `blueprint/context/review.md` and `blueprint/context/findings.md`. When
+   `Spec snapshot` is present, verify both
    raw spec/snapshot hashes and every path, visibility, and Git condition above.
    Stop on any mismatch or stale state.
 2. Proceed only from the fresh reviewer handoff. Record `fresh session` for a
@@ -329,7 +341,8 @@ Use this phase when a current pending request exists.
    request with a completed receipt. Use `passed` only when the whole target was
    reviewed, required checks passed, and no P0 or P1 finding is `open` or
    `fixed`. Copy the reviewer's full runtime model identifier using the same
-   rule as Phase A. Record `Check result` and keep all four receipt sections
+   rule as Phase A, including the unknown sentinel when the runtime does not
+   expose it. Record `Check result` and keep all four receipt sections
    non-empty, using an explicit `None` entry when appropriate. List every
    unavailable verification command under Remaining risk, even when Check was
    not required and the receipt may still pass. Otherwise use
@@ -337,8 +350,8 @@ Use this phase when a current pending request exists.
    with `fresh subagent`, or actual `manual` with `fresh session`, including an
    explicit manual fallback from an automatic request.
 6. Report the receipt target, reviewer adapter and model, commands, evidence,
-   findings, remaining risk, and whether the receipt passed. Never repair code
-   from the reviewer session.
+   findings, remaining risk, and whether the receipt passed. Say plainly when
+   the reviewer model is unknown. Never repair code from the reviewer session.
 
 After changes are requested, the builder repairs through `/implement`, obtains
 approval for a new checkpoint, and prepares a new request. The next reviewer

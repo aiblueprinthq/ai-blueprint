@@ -252,7 +252,7 @@ disabled. Then follow
 `/audit independent current`. With `review.independentExecution: "automatic"`,
 spawn and wait for the isolated reviewer and validate its normal receipt before
 continuing. With `manual`, or when automatic capability cannot prove isolation,
-identity, model, completion, or access to the same local spec/snapshot, set
+completion, or access to the same local spec/snapshot, set
 activity to `ready` and stop with the manual handoff. Continuous Mode never
 performs its own independent review. On `/continuous resume`, continue only with
 a current `passed` receipt. For

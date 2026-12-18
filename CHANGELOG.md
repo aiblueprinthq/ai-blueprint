@@ -3,6 +3,21 @@
 Notable changes to AI Blueprint are documented here. Release dates reflect the
 published `create-ai-blueprint` package.
 
+## [Unreleased]
+
+### Fixed
+
+- Independent review no longer stops in tools that don't tell the AI which
+  exact model it runs on, such as Codex. The reviewer records the model as
+  `unknown (runtime did not expose exact model)` and finishes the review
+  instead of blocking. It never guesses a model name. When both the requested
+  and the actual model are known, they must still match, so a review that ran
+  on a different known model is still stale. Status and `/complete` show when
+  the model was unknown.
+- Tools without their own Blueprint adapter, such as Oh My Pi, can now run
+  independent review. They record their adapter as `other`, and a review
+  requested for `other` can only be completed by such a tool.
+
 ## [1.18.0] - 2026-12-16
 
 ### Added

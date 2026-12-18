@@ -52,10 +52,11 @@ feature spec. It costs one extra reviewer run per spec and never blocks review.
 
 `review.independentExecution` controls how a selected independent-review gate
 runs. Its default, `automatic`, uses a fresh isolated reviewer child when the
-active adapter can prove isolation, exact reviewer identity and model, and
-completion. Otherwise it preserves the request and falls back to the manual
-handoff. This setting changes execution only; the quality-gate policy still
-decides whether review is selected.
+active adapter can prove isolation and completion. Otherwise it preserves the
+request and falls back to the manual handoff. A reviewer whose runtime does not
+show its exact model records `unknown (runtime did not expose exact model)`
+instead of guessing. This setting changes execution only; the quality-gate
+policy still decides whether review is selected.
 The automatic path spawns a generic child through the current runtime and gives
 it the installed project-local Audit skill and review contract. It never requires
 or discovers global agent roles, skills, or prompts.

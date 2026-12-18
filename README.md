@@ -388,7 +388,8 @@ Blueprint separates several kinds of proof that are easy to blur together:
 - **Audit:** branch-aware review across quality, security, performance, and
   tests, with focused lenses when needed.
 - **Independent Audit:** a fresh reviewer session or configured isolated
-  reviewer child inspects an approved checkpoint using an exact adapter and model.
+  reviewer child inspects an approved checkpoint and records which tool and model
+  reviewed it.
 - **Check demo:** `/check demo` runs the Try It Now path live in a browser you
   can see, narrating each step. It shows the feature working but never counts
   as Check, UI evidence, or your acceptance. Without a visible browser or a web
@@ -400,6 +401,11 @@ Independent review records the target, permitted base, spec hash, requested and
 actual reviewer metadata, Check result, commands, evidence, findings, and
 remaining risk. Relevant later changes make the receipt stale. Adapter, model,
 and fresh-context identity remain declared metadata, not cryptographic proof.
+When a tool doesn't show its exact model, the receipt records
+`unknown (runtime did not expose exact model)` instead of guessing, and a known
+model that differs from the requested one still makes the receipt stale. A tool
+without its own Blueprint adapter that runs the installed skills records its
+adapter as `other`.
 
 Independent review defaults to `when-sensitive` for regular and Continuous
 work. Audit and check default to `manual`. Try guide defaults to
@@ -431,7 +437,7 @@ it can't run live.
 The gate decides when independent review is required. The separate
 `review.independentExecution` setting decides how it runs and defaults to
 `automatic`, which starts an isolated reviewer when the active adapter can prove
-fresh context and exact reviewer metadata. Unsupported automatic execution stops
+fresh context and completion. Unsupported automatic execution stops
 with the manual handoff instead of skipping review. Set execution to `manual` to
 always prepare the fresh-session handoff.
 The automatic reviewer is a generic child of the current runtime, instructed

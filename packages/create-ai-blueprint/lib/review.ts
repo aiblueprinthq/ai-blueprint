@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 
-type ReviewAdapter = "claude" | "codex" | "copilot" | "opencode" | "antigravity";
+type ReviewAdapter = "claude" | "codex" | "copilot" | "opencode" | "antigravity" | "other";
 type ReviewCheckResult = "failed" | "not-required" | "passed" | "unavailable";
 type ReviewExecution = "automatic" | "manual";
 type ReviewState = "changes-requested" | "malformed" | "none" | "passed" | "pending";
@@ -57,6 +57,7 @@ const HASH_PATTERN = /^[0-9a-f]{64}$/;
 const BASE_REF_PATTERN = /^(?!.*(?:\.\.|\/\/|@\{))[A-Za-z0-9](?:[A-Za-z0-9._/-]*[A-Za-z0-9])?$/;
 const FIELD_PATTERN = /^\*\*([^*]+):\*\*\s*(.*?)\s*$/;
 const RUNTIME_DEFAULT_MODEL = "runtime default (exact model not known until reviewer starts)";
+const UNKNOWN_MODEL = "unknown (runtime did not expose exact model)";
 const execFileAsync = promisify(execFile);
 
 async function readIndependentReview(
@@ -242,9 +243,8 @@ async function determineFreshness(
   }
 
   if (
-    review.reviewerModel &&
-    review.requestedModel &&
-    review.requestedModel !== RUNTIME_DEFAULT_MODEL &&
+    isExactModel(review.reviewerModel) &&
+    isExactModel(review.requestedModel) &&
     review.reviewerModel !== review.requestedModel
   ) {
     return "stale";
@@ -452,7 +452,8 @@ function normalizeAdapter(value: string | undefined): ReviewAdapter | null {
     normalized === "codex" ||
     normalized === "copilot" ||
     normalized === "opencode" ||
-    normalized === "antigravity"
+    normalized === "antigravity" ||
+    normalized === "other"
     ? normalized
     : null;
 }
@@ -475,6 +476,10 @@ function normalizeText(value: string | undefined): string | null {
 function normalizeReviewerModel(value: string | undefined): string | null {
   const normalized = normalizeText(value);
   return normalized === RUNTIME_DEFAULT_MODEL ? null : normalized;
+}
+
+function isExactModel(value: string | null): value is string {
+  return value !== null && value !== RUNTIME_DEFAULT_MODEL && value !== UNKNOWN_MODEL;
 }
 
 function normalizeTimestamp(value: string | undefined): string | null {

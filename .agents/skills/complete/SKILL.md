@@ -137,13 +137,15 @@ current passing receipt:
 3. For requested `automatic`, start the generic isolated current-runtime child
    from the installed project-local Audit skill, wait, and validate the normal
    receipt. Freeze parent product, test, spec, and config changes while it runs.
-4. For requested `manual`, or when automatic isolation, identity, model,
-   completion, or access to the same local spec/snapshot is unavailable,
+4. For requested `manual`, or when automatic isolation, completion, or access
+   to the same local spec/snapshot is unavailable,
    preserve the pending request, set activity to `ready`, and stop with the
    manual fresh-session handoff.
 5. Continue Complete only with a current passing receipt whose requested and
    actual execution fields match the allowed review contract. Never self-review
-   or silently skip the gate.
+   or silently skip the gate. When its reviewer model is
+   `unknown (runtime did not expose exact model)`, tell the user before the
+   commit question that the runtime did not show which model reviewed the work.
 
 ## Step 0 - final safety pass
 
@@ -169,13 +171,14 @@ Before logging or committing, run a short safety pass and report blockers only:
 - any audit or try guide required by `qualityGates.regular` ran before completion
 - a selected independent-review gate has a `passed` receipt whose target equals
   `HEAD`, whose base ref still produces the recorded merge base, whose exact
-  spec SHA-256 still matches, whose reviewer adapter and selected model match
-  the request, whose required Check result passed, whose receipt sections are
-  non-empty, and whose target has no later changes except the review and
-  findings files. Apply the same checks to any explicit receipt even when the
-  configured policy is `manual`. Any mismatch is stale and blocks completion.
-  When `Spec snapshot` is present, also require its exact local bytes, path,
-  visibility, and Git conditions from Audit's reference contract to remain valid.
+  spec SHA-256 still matches, whose reviewer adapter and model match the
+  request under Audit's model rule, whose required Check result passed, whose
+  receipt sections are non-empty, and whose target has no later changes except
+  the review and findings files. Apply the same checks to any explicit receipt
+  even when the configured policy is `manual`. Any mismatch is stale and
+  blocks completion. When `Spec snapshot` is present, also require its exact
+  local bytes, path, visibility, and Git conditions from Audit's reference
+  contract to remain valid.
 - when a passing independent receipt exists, the active spec is already
   `verified` and remains byte-for-byte unchanged through archival
 - if workflow files changed, `.agents` and `.claude` stayed in sync where both
