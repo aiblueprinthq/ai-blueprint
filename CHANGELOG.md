@@ -3,7 +3,7 @@
 Notable changes to AI Blueprint are documented here. Release dates reflect the
 published `create-ai-blueprint` package.
 
-## [Unreleased]
+## [1.19.0] - 2026-12-18
 
 ### Added
 
